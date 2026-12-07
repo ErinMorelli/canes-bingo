@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Alert,
@@ -72,17 +72,16 @@ export function ScratchesPage() {
     Re-running only when the id actually changes is what keeps an edit in
     progress safe: publishing invalidates the config query, which changes
     `stored`, and reseeding on that would throw away what was just typed.
+
+    Done during render rather than in an effect, so the new game's header is
+    never shown with the previous game's ticks for a frame.
   */
-  useEffect(() => {
-    if (configLoading || scheduleLoading) return;
-
-    const gameId = game?.id ?? null;
-    if (seededFor === gameId) return;
-
+  const gameId = game?.id ?? null;
+  if (!configLoading && !scheduleLoading && seededFor !== gameId) {
     const applies = stored !== null && gameId !== null && stored.gameId === gameId;
     setChecked(applies ? stored.ids : []);
     setSeededFor(gameId);
-  }, [configLoading, scheduleLoading, stored, game, seededFor]);
+  }
 
   const rosters = useMemo(
     () =>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Layout, notification, Spin, Typography } from 'antd';
 
 import { useConfig, useGameBoard, useGroups } from '@hooks';
@@ -40,12 +40,10 @@ export function AppLayout({ themeClass, themeName }: AppLayoutProps) {
     [boardReady, squaresError]
   );
 
-  const [customClass, setCustomClass] = useState<string>();
-
-  useEffect(() => {
-    const combined = [serverCustomClass, themeClass].filter(Boolean).join(' ') || undefined;
-    setCustomClass(combined);
-  }, [serverCustomClass, themeClass]);
+  const customClass = useMemo(
+    () => [serverCustomClass, themeClass].filter(Boolean).join(' ') || undefined,
+    [serverCustomClass, themeClass]
+  );
 
   useEffect(() => {
     if (squaresError) {

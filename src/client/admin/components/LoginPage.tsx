@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Alert, Button, Card, Form, Input, Typography } from 'antd';
 
-import { useAuth } from '@admin/context/auth';
+import { useAuth } from '@admin/hooks/useAuth';
 
 const { Title } = Typography;
 

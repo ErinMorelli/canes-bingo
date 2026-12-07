@@ -29,11 +29,6 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       '@typescript-eslint/no-unused-vars': 'warn',
-      // New React Compiler rules in eslint-plugin-react-hooks v7. Kept as
-      // warnings until the existing violations are refactored.
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/immutability': 'warn',
-      'react-hooks/preserve-manual-memoization': 'warn',
     },
   },
 );

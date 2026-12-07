@@ -1,16 +1,14 @@
 import React, {
   forwardRef,
   useCallback,
-  useEffect,
-  useMemo,
-  useState
+  useMemo
 } from 'react';
 import type {
   ComponentPropsWithoutRef,
   ReactNode,
   KeyboardEvent
 } from 'react';
-import { Popover, Spin } from 'antd';
+import { Popover } from 'antd';
 
 import { DEFAULT_FREE_SPACE } from '@app/constants';
 import { BoardSquare } from '@app/types';
@@ -75,17 +73,15 @@ function CardSquareImpl({ square, rowId, colId, cellSize = 0, cellPadding = 0, i
 
   const squareId = getSquareId(rowId, colId);
 
-  const [squareValue, setSquareValue] = useState<ReactNode>(
-    <Spin size="small" />
-  );
-
-  /** Plain-text form of the label, for canvas measurement. */
-  const [squareText, setSquareText] = useState<string>('');
-
   const isFreeSpace = useMemo(
     () => rowId === 2 && colId === 2,
     [colId, rowId]
   );
+
+  const squareValue: ReactNode = isFreeSpace ? freeSpace : value.value;
+
+  /** Plain-text form of the label, for canvas measurement. */
+  const squareText = isFreeSpace ? freeSpace : String(value.value);
 
   const squareDescription = useMemo(
     () => isFreeSpace
@@ -194,16 +190,6 @@ function CardSquareImpl({ square, rowId, colId, cellSize = 0, cellPadding = 0, i
     }
     return getSquareId(newRowId, newColId);
   }
-
-  useEffect(() => {
-    if (isFreeSpace) {
-      setSquareValue(freeSpace);
-      setSquareText(freeSpace);
-    } else {
-      setSquareValue(value.value);
-      setSquareText(String(value.value));
-    }
-  }, [isFreeSpace, freeSpace, value.value]);
 
   const handleKeyDown = useCallback((event: KeyboardEvent<HTMLButtonElement>) => {
     const key = event.code.toLowerCase();

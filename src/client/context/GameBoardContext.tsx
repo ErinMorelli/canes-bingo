@@ -210,14 +210,25 @@ export function GameBoardProvider({ children }: Readonly<{ children: React.React
     enabled,
   });
 
+  /**
+   * Which wins the player has waved off, by pattern id.
+   *
+   * A *set*, not a single id. With one id — and a `find` that returned the
+   * first completed pattern regardless — dismissing a line and then
+   * completing a second one never celebrated the second: the first was still
+   * what `find` returned, and it was still the dismissed one. Any Five has
+   * twelve patterns and they overlap, so completing a second is ordinary.
+   */
+  const [dismissedPatternIds, setDismissedPatternIds] = useState<ReadonlySet<number>>(NO_DISMISSALS);
+
   // Build a new board only when seed differs from the last build (explicit user action),
   // or on first load when no persisted board exists (lastBuiltSeedRef starts at -1).
   useEffect(() => {
     if (squares.length >= MIN_SQUARE_COUNT && seed !== lastBuiltSeedRef.current) {
       lastBuiltSeedRef.current = seed;
       setBoard(createBoard(squares));
-      // Cleared here rather than when `seed` changed — see the note on
-      // `dismissedPatternId` below.
+      // Cleared here rather than when `seed` changed — see the note on the
+      // dismissal reset effect below.
       setDismissedPatternIds(NO_DISMISSALS);
     }
   }, [squares, seed, setBoard]);
@@ -340,17 +351,6 @@ export function GameBoardProvider({ children }: Readonly<{ children: React.React
     return patterns.filter((pattern) => validateBoardPattern(board, pattern).valid);
   }, [board, isEnabled, selectedGame]);
 
-  /**
-   * Which wins the player has waved off, by pattern id.
-   *
-   * A *set*, not a single id. With one id — and a `find` that returned the
-   * first completed pattern regardless — dismissing a line and then
-   * completing a second one never celebrated the second: the first was still
-   * what `find` returned, and it was still the dismissed one. Any Five has
-   * twelve patterns and they overlap, so completing a second is ordinary.
-   */
-  const [dismissedPatternIds, setDismissedPatternIds] = useState<ReadonlySet<number>>(NO_DISMISSALS);
-
   /** The completed pattern still worth celebrating, if there is one. */
   const winningPattern = useMemo(
     () => completedPatterns.find((pattern) => !dismissedPatternIds.has(pattern.id)) ?? null,
@@ -369,10 +369,16 @@ export function GameBoardProvider({ children }: Readonly<{ children: React.React
     won it was still on screen, which brought the bar back and fired the
     cannons a second time before the new card arrived. The clear belongs with
     the board swap, so it happens in the build effect above instead.
+
+    Done during render rather than in an effect, so there is no frame where
+    the new game is shown with the old game's dismissals.
   */
-  useEffect(() => {
+  const dismissalScope = `${isEnabled}:${selectedGame?.id ?? ''}`;
+  const [dismissalsScopedTo, setDismissalsScopedTo] = useState(dismissalScope);
+  if (dismissalsScopedTo !== dismissalScope) {
+    setDismissalsScopedTo(dismissalScope);
     setDismissedPatternIds(NO_DISMISSALS);
-  }, [isEnabled, selectedGame?.id]);
+  }
 
   // `winningPattern` is already the *undismissed* one, so there is nothing
   // further to subtract here.

@@ -1,0 +1,204 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - navigation [ref=e5]:
+      - link "Homepage" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e13]:
+        - list [ref=e14]:
+          - listitem [ref=e15]:
+            - link "Features" [ref=e16] [cursor=pointer]:
+              - /url: /features
+          - listitem [ref=e17]:
+            - link "Pricing" [ref=e18] [cursor=pointer]:
+              - /url: /pricing
+          - listitem [ref=e19]:
+            - link "Contact" [ref=e20] [cursor=pointer]:
+              - /url: /contact
+        - list [ref=e21]:
+          - generic [ref=e22]: "Login with:"
+          - generic [ref=e23]:
+            - button [ref=e24] [cursor=pointer]:
+              - img "GitHub" [ref=e25]
+            - button [ref=e26] [cursor=pointer]:
+              - img "Bitbucket" [ref=e27]
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - generic "Default branch main" [ref=e33]: main
+          - link "canes-bingo" [ref=e35] [cursor=pointer]:
+            - /url: /repository/github/erinmorelli/canes-bingo
+        - generic [ref=e36]:
+          - img "Repository badge with APlus rating" [ref=e38] [cursor=pointer]
+          - link [ref=e39] [cursor=pointer]:
+            - /url: https://github.com/ErinMorelli/canes-bingo
+            - img "View on GitHub" [ref=e40]
+      - separator [ref=e41]
+      - list [ref=e42]:
+        - listitem [ref=e43]:
+          - link "0 issues" [ref=e44] [cursor=pointer]:
+            - /url: /repository/github/erinmorelli/canes-bingo/issues
+        - listitem [ref=e45]:
+          - link "2 pull requests" [ref=e46] [cursor=pointer]:
+            - /url: /repository/github/erinmorelli/canes-bingo/pulls
+        - listitem [ref=e47]:
+          - link "157 files" [ref=e48] [cursor=pointer]:
+            - /url: /repository/github/erinmorelli/canes-bingo/files
+        - listitem [ref=e49]:
+          - link "1 active branch" [ref=e50] [cursor=pointer]:
+            - /url: /repository/github/erinmorelli/canes-bingo/branches
+    - generic [ref=e51]:
+      - generic [ref=e53]:
+        - generic [ref=e54]: Open
+        - heading [level=2] [ref=e55]:
+          - text: Migrate to ESLint 10 with flat config
+          - link "#103" [ref=e56] [cursor=pointer]:
+            - /url: https://github.com/ErinMorelli/canes-bingo/pull/103
+      - generic [ref=e57]:
+        - generic [ref=e58]:
+          - img "Author avatar" [ref=e59]
+          - text: ErinMorelli
+        - text: wants to merge changes into
+        - generic [ref=e60]: main
+        - text: from
+        - generic [ref=e61]: eslint-10-flat-config
+        - link "6 new issues" [ref=e62] [cursor=pointer]:
+          - /url: /repository/github/erinmorelli/canes-bingo/pull/103
+      - generic [ref=e63]:
+        - navigation [ref=e64]:
+          - list [ref=e65]:
+            - listitem [ref=e66]:
+              - generic [ref=e67] [cursor=pointer]: Style 6
+        - generic [ref=e68]:
+          - heading "All issues" [level=1] [ref=e71]
+          - button "Actions" [ref=e74] [cursor=pointer]
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - generic [ref=e79]:
+              - 'img "Severity: Minor" [ref=e80]'
+              - text: "Error: Cannot access variable before it is declared `setDismissedPatternIds` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. /app/src/client/context/GameBoardContext.tsx:221:7 219 | // Cleared here rather than when `seed` changed — see the note on 220 | // `dismissedPatternId` below. > 221 | setDismissedPatternIds(NO_DISMISSALS); | ^^^^^^^^^^^^^^^^^^^^^^ `setDismissedPatternIds` accessed before it is declared 222 | } 223 | }, [squares, seed, setBoard]); 224 | /app/src/client/context/GameBoardContext.tsx:352:31 350 | * twelve patterns and they overlap, so completing a second is ordinary. 351 | */ > 352 | const [dismissedPatternIds, setDismissedPatternIds] = useState<ReadonlySet<number>>(NO_DISMISSALS); | ^^^^^^^^^^^^^^^^^^^^^^ `setDismissedPatternIds` is declared here 353 | 354 | /** The completed pattern still worth celebrating, if there is one. */ 355 | const winningPattern = useMemo("
+              - generic [ref=e81]: lines of code = 1
+            - generic [ref=e86]:
+              - generic [ref=e87]:
+                - text: Found in
+                - link "src\\client\\context\\GameBoardContext.tsx:221" [ref=e89] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/context/GameBoardContext.tsx#L221
+              - generic [ref=e90]:
+                - link "221" [ref=e92] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/context/GameBoardContext.tsx#L221
+                - generic [ref=e93]:
+                  - mark [ref=e95]: setDismissedPatternIds
+                  - text: (NO_DISMISSALS);
+          - generic [ref=e96]:
+            - generic [ref=e99]:
+              - 'img "Severity: Minor" [ref=e100]'
+              - text: "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `setDismissedPatternIds`, but the source dependencies were [winningPattern]. Inferred different dependency than source. /app/src/client/context/GameBoardContext.tsx:396:34 394 | const canKeepPlaying = Boolean(blackoutGame) && selectedGame?.id !== blackoutGame?.id; 395 | > 396 | const dismissWin = useCallback(() => { | ^^^^^^^ > 397 | if (!winningPattern) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 398 | setDismissedPatternIds((prev) => new Set(prev).add(winningPattern.id)); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 399 | }, [winningPattern]); | ^^^^ Could not preserve existing manual memoization 400 | 401 | /** 402 | * Raise the bar rather than end the game: the board keeps every daub and only"
+              - generic [ref=e101]: lines of code = 1
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - text: Found in
+                - link "src\\client\\context\\GameBoardContext.tsx:396" [ref=e109] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/context/GameBoardContext.tsx#L396
+              - generic [ref=e110]:
+                - link "396" [ref=e112] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/context/GameBoardContext.tsx#L396
+                - generic [ref=e113]:
+                  - text: const dismissWin = useCallback(
+                  - generic [ref=e114]:
+                    - generic [ref=e115]:
+                      - mark [ref=e116]: (
+                      - text: )
+                    - text: =>
+                  - text: "{"
+          - generic [ref=e117]:
+            - generic [ref=e120]:
+              - 'img "Severity: Minor" [ref=e121]'
+              - text: "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). /app/src/client/components/Card/CardSquare.tsx:200:7 198 | useEffect(() => { 199 | if (isFreeSpace) { > 200 | setSquareValue(freeSpace); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 201 | setSquareText(freeSpace); 202 | } else { 203 | setSquareValue(value.value);"
+              - generic [ref=e122]: lines of code = 1
+            - generic [ref=e127]:
+              - generic [ref=e128]:
+                - text: Found in
+                - link "src\\client\\components\\Card\\CardSquare.tsx:200" [ref=e130] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/components/Card/CardSquare.tsx#L200
+              - generic [ref=e131]:
+                - link "200" [ref=e133] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/components/Card/CardSquare.tsx#L200
+                - generic [ref=e134]:
+                  - mark [ref=e136]: setSquareValue
+                  - text: (freeSpace);
+          - generic [ref=e137]:
+            - generic [ref=e140]:
+              - 'img "Severity: Minor" [ref=e141]'
+              - text: "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). /app/src/client/admin/pages/ScratchesPage.tsx:83:5 81 | 82 | const applies = stored !== null && gameId !== null && stored.gameId === gameId; > 83 | setChecked(applies ? stored.ids : []); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 84 | setSeededFor(gameId); 85 | }, [configLoading, scheduleLoading, stored, game, seededFor]); 86 |"
+              - generic [ref=e142]: lines of code = 1
+            - generic [ref=e147]:
+              - generic [ref=e148]:
+                - text: Found in
+                - link "src\\client\\admin\\pages\\ScratchesPage.tsx:83" [ref=e150] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/admin/pages/ScratchesPage.tsx#L83
+              - generic [ref=e151]:
+                - link "83" [ref=e153] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/admin/pages/ScratchesPage.tsx#L83
+                - generic [ref=e154]:
+                  - mark [ref=e156]: setChecked
+                  - text: "(applies ? stored.ids : []);"
+          - generic [ref=e157]:
+            - generic [ref=e160]:
+              - 'img "Severity: Minor" [ref=e161]'
+              - text: "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). /app/src/client/components/App/AppLayout.tsx:47:5 45 | useEffect(() => { 46 | const combined = [serverCustomClass, themeClass].filter(Boolean).join(' ') || undefined; > 47 | setCustomClass(combined); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 48 | }, [serverCustomClass, themeClass]); 49 | 50 | useEffect(() => {"
+              - generic [ref=e162]: lines of code = 1
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - text: Found in
+                - link "src\\client\\components\\App\\AppLayout.tsx:47" [ref=e170] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/components/App/AppLayout.tsx#L47
+              - generic [ref=e171]:
+                - link "47" [ref=e173] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/components/App/AppLayout.tsx#L47
+                - generic [ref=e174]:
+                  - mark [ref=e176]: setCustomClass
+                  - text: (combined);
+          - generic [ref=e177]:
+            - generic [ref=e180]:
+              - 'img "Severity: Minor" [ref=e181]'
+              - text: Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+              - generic [ref=e182]: lines of code = 1
+            - generic [ref=e187]:
+              - generic [ref=e188]:
+                - text: Found in
+                - link "src\\client\\admin\\context\\auth.tsx:55" [ref=e190] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/admin/context/auth.tsx#L55
+              - generic [ref=e191]:
+                - link "55" [ref=e193] [cursor=pointer]:
+                  - /url: https://github.com/ErinMorelli/canes-bingo/blob/60417fb0b4943d0a3740cdf004f387b79359ef37/src/client/admin/context/auth.tsx#L55
+                - generic [ref=e194]:
+                  - text: export
+                  - generic [ref=e195]:
+                    - text: function
+                    - mark [ref=e197]: useAuth
+                    - text: ()
+                  - text: "{"
+  - contentinfo [ref=e198]:
+    - generic [ref=e200]:
+      - list [ref=e202]:
+        - listitem [ref=e203]:
+          - link "Security" [ref=e204] [cursor=pointer]:
+            - /url: /security
+        - listitem [ref=e205]:
+          - link "Terms" [ref=e206] [cursor=pointer]:
+            - /url: /terms
+        - listitem [ref=e207]:
+          - link "Privacy" [ref=e208] [cursor=pointer]:
+            - /url: /privacy
+        - listitem [ref=e209]:
+          - link "Contact" [ref=e210] [cursor=pointer]:
+            - /url: /contact
+      - link [ref=e213] [cursor=pointer]:
+        - /url: https://x.com/codefactor_io
+      - generic [ref=e217]: © 2026 CodeFactor
+  - generic [ref=e220]:
+    - paragraph [ref=e221]:
+      - text: We use cookies in order to offer you the most relevant information. See our
+      - link "Privacy Policy" [ref=e222] [cursor=pointer]:
+        - /url: /privacy
+      - text: .
+    - button "Ok, got it!" [ref=e223] [cursor=pointer]
