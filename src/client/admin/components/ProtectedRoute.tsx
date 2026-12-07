@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom';
 import { Spin } from 'antd';
 
-import { useAuth } from '@admin/context/auth';
+import { useAuth } from '@admin/hooks/useAuth';
 
 export function ProtectedRoute({ children }: Readonly<{ children: React.ReactNode }>) {
   const { user, loading } = useAuth();

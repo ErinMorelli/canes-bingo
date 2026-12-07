@@ -13,7 +13,7 @@ import {
   LinkOutlined,
 } from '@ant-design/icons';
 
-import { useAuth } from '@admin/context/auth';
+import { useAuth } from '@admin/hooks/useAuth';
 
 const { Sider, Header, Content } = Layout;
 const { Text } = Typography;

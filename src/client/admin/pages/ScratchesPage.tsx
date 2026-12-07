@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Alert,
@@ -28,6 +28,41 @@ const ROSTER_GROUPS: { name: string; heading: string }[] = [
   { name: Group.BALLY, heading: 'Broadcast crew' },
 ];
 
+/**
+  Seeded per game, from a list published for *that* game. A list left over
+  from the previous game is ignored here for the same reason the app
+  ignores it: it describes a night that has already happened.
+
+  Keyed on the game rather than seeded once. The schedule query refetches on
+  window focus, so a page left open overnight quietly swaps to tomorrow's
+  game — and a one-time seed would leave last night's ticks on screen under
+  the new game's header, then publish them pinned to the new game's id.
+
+  Re-running only when the id actually changes is what keeps an edit in
+  progress safe: publishing invalidates the config query, which changes
+  `stored`, and reseeding on that would throw away what was just typed.
+
+  Done during render rather than in an effect, so the new game's header is
+  never shown with the previous game's ticks for a frame.
+*/
+function useSeededTicks(
+  stored: ReturnType<typeof parseScratchList>,
+  gameId: number | null,
+  ready: boolean
+) {
+  const [checked, setChecked] = useState<number[]>([]);
+  /** The game the current ticks were seeded for, so a new one reseeds. */
+  const [seededFor, setSeededFor] = useState<number | null>(null);
+
+  if (ready && seededFor !== gameId) {
+    const applies = stored !== null && gameId !== null && stored.gameId === gameId;
+    setChecked(applies ? stored.ids : []);
+    setSeededFor(gameId);
+  }
+
+  return [checked, setChecked] as const;
+}
+
 export function ScratchesPage() {
   const qc = useQueryClient();
 
@@ -55,34 +90,11 @@ export function ScratchesPage() {
   const storedRow = configItems.find((item) => item.key === ConfigKey.Scratches);
   const stored = useMemo(() => parseScratchList(storedRow?.value), [storedRow]);
 
-  const [checked, setChecked] = useState<number[]>([]);
-  /** The game the current ticks were seeded for, so a new one reseeds. */
-  const [seededFor, setSeededFor] = useState<number | null>(null);
-
-  /*
-    Seeded per game, from a list published for *that* game. A list left over
-    from the previous game is ignored here for the same reason the app
-    ignores it: it describes a night that has already happened.
-
-    Keyed on the game rather than seeded once. The schedule query refetches on
-    window focus, so a page left open overnight quietly swaps to tomorrow's
-    game — and a one-time seed would leave last night's ticks on screen under
-    the new game's header, then publish them pinned to the new game's id.
-
-    Re-running only when the id actually changes is what keeps an edit in
-    progress safe: publishing invalidates the config query, which changes
-    `stored`, and reseeding on that would throw away what was just typed.
-  */
-  useEffect(() => {
-    if (configLoading || scheduleLoading) return;
-
-    const gameId = game?.id ?? null;
-    if (seededFor === gameId) return;
-
-    const applies = stored !== null && gameId !== null && stored.gameId === gameId;
-    setChecked(applies ? stored.ids : []);
-    setSeededFor(gameId);
-  }, [configLoading, scheduleLoading, stored, game, seededFor]);
+  const [checked, setChecked] = useSeededTicks(
+    stored,
+    game?.id ?? null,
+    !configLoading && !scheduleLoading
+  );
 
   const rosters = useMemo(
     () =>

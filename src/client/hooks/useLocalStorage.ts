@@ -104,7 +104,7 @@ function readValue<T>(key: string, initialValue: T): T {
   // An unflushed local write is newer than whatever is still in storage.
   if (pending.has(key)) return pending.get(key) as T;
 
-  let raw: string | null = null;
+  let raw: string | null;
   try {
     raw = globalThis.localStorage.getItem(key);
   } catch (e) {
